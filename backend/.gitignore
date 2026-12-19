@@ -1,4 +1,5 @@
 # Environment variables
+config/config.env
 config.env
 .env
 *.env
