@@ -108,7 +108,7 @@ export const fetchJobs =
         async (dispatch) => {
             try {
                 dispatch(jobSlice.actions.requestForAllJobs());
-                let link = "${import.meta.env.VITE_API_URL}/job/getall?";
+                let link = `${import.meta.env.VITE_API_URL}/job/getall?`;
                 let queryParams = [];
                 if (searchKeyword) {
                     queryParams.push(`searchKeyword=${searchKeyword}`);
