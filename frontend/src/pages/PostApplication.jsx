@@ -317,6 +317,11 @@ const PostApplication = () => {
         if (message) {
             toast.success(message);
             dispatch(resetApplicationSlice());
+            // Clear form after successful submission
+            setCoverLetter("");
+            setResume("");
+            // Redirect to jobs page after successful application
+            navigateTo("/jobs");
         }
         dispatch(fetchSingleJob(jobId));
     }, [dispatch, error, message, jobId, user]);
