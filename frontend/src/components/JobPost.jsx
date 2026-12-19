@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     clearAllJobErrors,
     postJob,
@@ -73,6 +73,7 @@ const JobPost = () => {
     const { isAuthenticated, user } = useSelector((state) => state.user);
     const { loading, error, message } = useSelector((state) => state.jobs);
     const dispatch = useDispatch();
+    const toast = useToast();
 
     const handlePostJob = (e) => {
         const formData = new FormData();

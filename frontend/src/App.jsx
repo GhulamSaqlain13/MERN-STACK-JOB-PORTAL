@@ -11,8 +11,7 @@ import PostApplication from './pages/PostApplication';
 import Register from './pages/Register';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { ToastProvider } from "./context/ToastContext";
 import { useDispatch } from 'react-redux';
 import { getUser } from './store/slices/userSlice';
 
@@ -34,7 +33,6 @@ const AppContent = () => {
                 <Route path="*" element={<NotFound />} />
             </Routes>
             {!hideFooter && <Footer />}
-            <ToastContainer position="top-right" theme="dark" />
         </>
     );
 };
@@ -47,9 +45,11 @@ const App = () => {
     }, [])
 
     return (
-        <Router>
-            <AppContent />
-        </Router>
+        <ToastProvider>
+            <Router>
+                <AppContent />
+            </Router>
+        </ToastProvider>
     )
 }
 

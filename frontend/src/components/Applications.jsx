@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     clearAllApplicationErrors,
     deleteApplication,
@@ -16,6 +16,7 @@ const Applications = () => {
     );
 
     const dispatch = useDispatch();
+    const toast = useToast();
 
     useEffect(() => {
         if (error) {

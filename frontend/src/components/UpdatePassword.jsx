@@ -7,7 +7,7 @@ import {
 } from "../store/slices/updateProfileSlice";
 import { getUser } from "../store/slices/userSlice";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { toast } from "react-toastify"
+import { useToast } from "../context/ToastContext";
 
 
 
@@ -22,7 +22,7 @@ const UpdatePassword = () => {
     );
 
     const dispatch = useDispatch();
-
+    const toast = useToast();
 
     const handleUpdatePassword = () => {
         const formData = new FormData();

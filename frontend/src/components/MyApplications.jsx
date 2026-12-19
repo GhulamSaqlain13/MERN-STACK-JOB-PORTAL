@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     clearAllApplicationErrors,
     resetApplicationSlice,
@@ -16,6 +16,7 @@ const MyApplications = () => {
         (state) => state.applications
     );
     const dispatch = useDispatch();
+    const toast = useToast();
 
     useEffect(() => {
         dispatch(fetchJobSeekerApplications());

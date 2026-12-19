@@ -262,7 +262,7 @@ import {
     postApplication,
     resetApplicationSlice,
 } from "../store/slices/applicationSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import { fetchSingleJob } from "../store/slices/jobSlice";
 import { IoMdCash } from "react-icons/io";
 import { FaToolbox } from "react-icons/fa";
@@ -286,6 +286,7 @@ const PostApplication = () => {
 
     const navigateTo = useNavigate();
     const dispatch = useDispatch();
+    const toast = useToast();
 
     const handlePostApplication = (e) => {
         e.preventDefault();

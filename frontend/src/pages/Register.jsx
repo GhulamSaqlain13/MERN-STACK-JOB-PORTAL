@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { clearAllUserErrors, register } from "../store/slices/userSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     FiUser,
     FiBriefcase,
@@ -66,6 +66,7 @@ const Register = () => {
 
     const dispatch = useDispatch();
     const navigateTo = useNavigate();
+    const toast = useToast();
 
     const handleRegister = (e) => {
         e.preventDefault();

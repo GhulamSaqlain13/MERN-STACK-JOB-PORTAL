@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { clearAllUserErrors, login } from "../store/slices/userSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     FiMail,
     FiLock,
@@ -25,6 +25,7 @@ const Login = () => {
 
     const dispatch = useDispatch();
     const navigateTo = useNavigate();
+    const toast = useToast();
 
     const handleLogin = (e) => {
         e.preventDefault();

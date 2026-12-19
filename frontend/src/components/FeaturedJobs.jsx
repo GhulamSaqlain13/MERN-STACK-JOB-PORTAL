@@ -2,12 +2,13 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { fetchJobs, clearAllJobErrors } from '../store/slices/jobSlice';
-import { toast } from 'react-toastify';
+import { useToast } from '../context/ToastContext';
 import { FiArrowRight, FiMapPin, FiBriefcase } from 'react-icons/fi';
 
 const FeaturedJobs = () => {
     const dispatch = useDispatch();
     const { jobs, loading, error } = useSelector((state) => state.jobs);
+    const toast = useToast();
 
     useEffect(() => {
         if (error) {

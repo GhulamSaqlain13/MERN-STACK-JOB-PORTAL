@@ -5,7 +5,7 @@ import {
     clearAllUpdateProfileErrors,
     updateProfile,
 } from "../store/slices/updateProfileSlice";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import { getUser } from "../store/slices/userSlice";
 
 
@@ -17,6 +17,7 @@ const UpdateProfile = () => {
 
     const dispatch = useDispatch();
     const navigateTo = useNavigate();
+    const toast = useToast();
 
     const [name, setName] = useState(user && user.name);
     const [email, setEmail] = useState(user && user.email);

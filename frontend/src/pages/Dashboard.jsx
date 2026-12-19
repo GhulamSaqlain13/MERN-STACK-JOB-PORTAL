@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import { logout, clearAllUserErrors, getUser } from "../store/slices/userSlice";
 import {
     clearAllApplicationErrors,
@@ -108,6 +108,7 @@ const Dashboard = () => {
 
     const dispatch = useDispatch();
     const navigateTo = useNavigate();
+    const toast = useToast();
 
     // Initialize form with user data
     useEffect(() => {

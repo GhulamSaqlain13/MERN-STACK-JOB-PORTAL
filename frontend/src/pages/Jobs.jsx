@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import { clearAllJobErrors, fetchJobs } from "../store/slices/jobSlice";
 import Spinner from "../components/Spinner";
 import { FiSearch, FiMapPin, FiBookmark, FiX, FiFilter, FiArrowRight } from "react-icons/fi";
@@ -21,6 +21,7 @@ const Jobs = () => {
 
     const { jobs, loading, error } = useSelector(state => state.jobs);
     const dispatch = useDispatch();
+    const toast = useToast();
 
     const cities = [
         "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad",

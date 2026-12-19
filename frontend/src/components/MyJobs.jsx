@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { toast } from "react-toastify";
+import { useToast } from "../context/ToastContext";
 import {
     clearAllJobErrors,
     deleteJob,
@@ -14,6 +14,8 @@ const MyJobs = () => {
         (state) => state.jobs
     );
     const dispatch = useDispatch();
+    const toast = useToast();
+
     useEffect(() => {
         if (error) {
             toast.error(error);
