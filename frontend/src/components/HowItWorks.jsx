@@ -1,50 +1,60 @@
-import React from 'react'
+import React from 'react';
 import { LuUserPlus } from "react-icons/lu";
 import { VscTasklist } from "react-icons/vsc";
 import { BiSolidLike } from "react-icons/bi";
 
 const HowItWorks = () => {
+    const steps = [
+        {
+            number: "01",
+            title: "Create an Account",
+            description:
+                "Sign up for free as a job seeker or employer. Set up your profile in minutes and customize it to highlight your skills.",
+            icon: LuUserPlus,
+        },
+        {
+            number: "02",
+            title: "Post or Browse Jobs",
+            description:
+                "Employers post detailed job descriptions. Job seekers browse positions and use filters to find perfect matches.",
+            icon: VscTasklist,
+        },
+        {
+            number: "03",
+            title: "Hire or Get Hired",
+            description:
+                "Employers shortlist and extend offers. Job seekers review and accept positions that align with their goals.",
+            icon: BiSolidLike,
+        },
+    ];
+
     return (
         <section className="howItWorks">
-            <h3>How Does it work?</h3>
             <div className="container">
-                <div className="card">
-                    <div className='icon'>
-                        <LuUserPlus />
-                    </div>
-                    <h4>Create an Account</h4>
-                    <p>
-                        Sign up for a free account as a job seeker or employer. Set up your
-                        profile in minutes to start posting jobs or applying for jobs.
-                        Customize your profile to highlight your skills or requirements.
-                    </p>
+                <div className="section-header">
+                    <span className="section-label">Simple Process</span>
+                    <h3>How Does It Work?</h3>
                 </div>
-                <div className="card">
-                    <div className="icon">
-                        <VscTasklist />
-                    </div>
-                    <h4>Post or Browse Jobs</h4>
-                    <p>
-                        Employers can post detailed job descriptions, and job seekers can
-                        browse a comprehensive list of available positions. Utilize filters
-                        to find jobs that match your skills and preferences.
-                    </p>
+                <div className="steps">
+                    {steps.map((step, index) => {
+                        const Icon = step.icon;
+                        return (
+                            <div className="step-card" key={index}>
+                                <div className="step-header">
+                                    <div className="step-icon">
+                                        <Icon />
+                                    </div>
+                                    <span className="step-number">{step.number}</span>
+                                </div>
+                                <h4>{step.title}</h4>
+                                <p>{step.description}</p>
+                            </div>
+                        );
+                    })}
                 </div>
-                <div className="card">
-                    <div className="icon">
-                        <BiSolidLike />
-                    </div>
-                    <h4>Hire or Get Hired</h4>
-                    <p>
-                        Employers can shortlist candidates and extend job offers. Job
-                        seekers can review job offers and accept positions that align with
-                        their career goals.
-                    </p>
-                </div>
-
             </div>
         </section>
-    )
-}
+    );
+};
 
-export default HowItWorks
+export default HowItWorks;

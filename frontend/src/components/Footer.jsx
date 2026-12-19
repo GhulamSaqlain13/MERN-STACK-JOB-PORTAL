@@ -7,80 +7,96 @@ import {
     FaYoutube,
     FaLinkedin,
 } from "react-icons/fa6";
+import { FiBriefcase } from "react-icons/fi";
 
 const Footer = () => {
     const { isAuthenticated } = useSelector((state) => state.user);
+
     return (
         <>
             <footer>
-                <div>
-                    <img src="/logo.png" alt="logo" />
-                </div>
-                <div>
-                    <h4>Support</h4>
-                    <ul>
-                        <li>Street No.007 Shahrah-e-Faisal Karachi, Pakistan</li>
-                        <li>test@gmail.com</li>
-                        <li>+92 1111111111</li>
-                    </ul>
-                </div>
+                <div className="footer-container">
+                    {/* Brand Section */}
+                    <div className="footer-brand">
+                        <div className="logo">
+                            <div className="logo-icon">
+                                <FiBriefcase size={20} color="#111" />
+                            </div>
+                            <span>Niche Nest</span>
+                        </div>
+                        <p>
+                            Connecting talented professionals with amazing opportunities.
+                            Your next career move starts here.
+                        </p>
+                    </div>
 
-                <div>
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li to={"/"}>
-                            <Link>Home</Link>
-                        </li>
-                        <li to={"/jobs"}>
-                            <Link>Jobs</Link>
-                        </li>
-                        {isAuthenticated && (
+                    {/* Quick Links */}
+                    <div className="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
                             <li>
-                                <Link to={"/dashboard"}>Dashboard</Link>
+                                <Link to="/" onClick={() => window.scrollTo(0, 0)}>Home</Link>
                             </li>
-                        )}
-                    </ul>
-                </div>
-                <div>
-                    <h4>Follow Us</h4>
-                    <ul>
-                        <li>
-                            <Link to={"/"}>
-                                <span>
-                                    <FaSquareXTwitter />
-                                </span>
-                                <span>Twitter (X)</span>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to={"/"}>
-                                <span>
-                                    <FaSquareInstagram />
-                                </span>
-                                <span>Instagram</span>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to={"/"}>
-                                <span>
-                                    <FaYoutube />
-                                </span>
-                                <span>Youtube</span>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to={"/"}>
-                                <span>
-                                    <FaLinkedin />
-                                </span>
-                                <span>LinkedIn</span>
-                            </Link>
-                        </li>
-                    </ul>
+                            <li>
+                                <Link to="/jobs" onClick={() => window.scrollTo(0, 0)}>Browse Jobs</Link>
+                            </li>
+                            {isAuthenticated && (
+                                <li>
+                                    <Link to="/dashboard" onClick={() => window.scrollTo(0, 0)}>Dashboard</Link>
+                                </li>
+                            )}
+                            <li>
+                                <Link to="/register" onClick={() => window.scrollTo(0, 0)}>Post a Job</Link>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Support */}
+                    <div className="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li>
+                                <a href="mailto:support@nichenest.com">support@nichenest.com</a>
+                            </li>
+                            <li>
+                                <a href="tel:+921111111111">+92 111 111 1111</a>
+                            </li>
+                            <li>
+                                <span>Karachi, Pakistan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Social Links */}
+                    <div className="footer-links">
+                        <h4>Follow Us</h4>
+                        <ul>
+                            <li>
+                                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                                    <FaSquareXTwitter /> Twitter
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                                    <FaSquareInstagram /> Instagram
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                                    <FaYoutube /> Youtube
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                                    <FaLinkedin /> LinkedIn
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </footer>
             <div className="copyright">
-                &copy; CopyRight 2024. All Rights Reserved By Ghulam Saqlain
+                &copy; {new Date().getFullYear()} Niche Nest. All Rights Reserved.
             </div>
         </>
     );

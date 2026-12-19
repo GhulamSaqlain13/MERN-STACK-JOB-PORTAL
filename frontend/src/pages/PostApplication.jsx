@@ -397,17 +397,26 @@ const PostApplication = () => {
                         </>
                     )}
 
-                    {isAuthenticated && user.role === "Job Seeker" && (
-                        <div style={{ alignItems: "flex-end" }}>
+                    <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "20px" }}>
+                        {isAuthenticated && user?.role === "Job Seeker" ? (
                             <button
-                                className="btn"
+                                className="btn btn-y"
                                 onClick={handlePostApplication}
                                 disabled={loading}
+                                style={{ minWidth: "180px" }}
                             >
-                                Apply
+                                {loading ? "Submitting..." : "Submit Application"}
                             </button>
-                        </div>
-                    )}
+                        ) : !isAuthenticated ? (
+                            <Link to="/login" className="btn btn-y" style={{ minWidth: "180px" }}>
+                                Login to Apply
+                            </Link>
+                        ) : (
+                            <button className="btn btn-o" disabled style={{ minWidth: "180px" }}>
+                                Only Job Seekers Can Apply
+                            </button>
+                        )}
+                    </div>
                 </form>
 
                 <div className="job-details">

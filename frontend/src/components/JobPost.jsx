@@ -7,7 +7,7 @@ import {
     postJob,
     resetJobSlice,
 } from "../store/slices/jobSlice";
-import { CiCircleInfo } from "react-icons/ci";
+import { FiInfo } from "react-icons/fi";
 
 const JobPost = () => {
     const [title, setTitle] = useState("");
@@ -176,7 +176,7 @@ const JobPost = () => {
                 <div className="label-infoTag-wrapper">
                     <label>What We Offer</label>
                     <span>
-                        <CiCircleInfo /> Optional
+                        <FiInfo /> Optional
                     </span>
                 </div>
                 <textarea
@@ -208,7 +208,7 @@ const JobPost = () => {
                 <div className="label-infoTag-wrapper">
                     <label>Hiring Multiple Candidates?</label>
                     <span>
-                        <CiCircleInfo /> Optional
+                        <FiInfo /> Optional
                     </span>
                 </div>
                 <select
@@ -224,7 +224,7 @@ const JobPost = () => {
                 <div className="label-infoTag-wrapper">
                     <label>Personal Website Name</label>
                     <span>
-                        <CiCircleInfo /> Optional
+                        <FiInfo /> Optional
                     </span>
                 </div>
                 <input
@@ -238,7 +238,7 @@ const JobPost = () => {
                 <div className="label-infoTag-wrapper">
                     <label>Personal Website Link (URL)</label>
                     <span>
-                        <CiCircleInfo /> Optional
+                        <FiInfo /> Optional
                     </span>
                 </div>
                 <input
@@ -248,14 +248,14 @@ const JobPost = () => {
                     placeholder="Peronsal Website Link (URL)"
                 />
             </div>
-            <div>
+            <div style={{ display: "flex", justifyContent: "center", marginTop: "20px" }}>
                 <button
-                    style={{ margin: "0 auto" }}
-                    className="btn"
+                    className="btn btn-y"
                     onClick={handlePostJob}
                     disabled={loading}
+                    style={{ minWidth: "200px" }}
                 >
-                    Post Job
+                    {loading ? "Posting..." : "Post Job"}
                 </button>
             </div>
         </div>

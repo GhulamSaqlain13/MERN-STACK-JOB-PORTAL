@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Yellow rounded square background -->
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="#E6E619"/>
+
+  <!-- Briefcase icon -->
+  <rect x="6" y="12" width="20" height="14" rx="2.5" fill="#111111"/>
+  <path d="M12 12V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3" stroke="#111111" stroke-width="2.5" fill="none"/>
+  <line x1="6" y1="17" x2="26" y2="17" stroke="#E6E619" stroke-width="2"/>
+</svg>

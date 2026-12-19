@@ -6,7 +6,7 @@ import {
     updatePassword,
 } from "../store/slices/updateProfileSlice";
 import { getUser } from "../store/slices/userSlice";
-import { FaRegEyeSlash, FaEye } from "react-icons/fa";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { toast } from "react-toastify"
 
 
@@ -48,50 +48,41 @@ const UpdatePassword = () => {
             <h3>Update Password</h3>
             <div>
                 <label>Current Password</label>
-                <input
-                    type={showPassword ? "text" : "password"}
-                    value={oldPassword}
-                    onChange={(e) => setOldPassword(e.target.value)} />
-                {
-                    showPassword ? <FaRegEyeSlash
-                        className="eye_icon"
-                        onClick={() =>
-                            setShowPassword(!showPassword)} /> : <FaEye className="eye_icon"
-                                onClick={() =>
-                                    setShowPassword(!showPassword)} />
-                }
+                <div className="password-input-wrapper">
+                    <input
+                        type={showPassword ? "text" : "password"}
+                        value={oldPassword}
+                        onChange={(e) => setOldPassword(e.target.value)} />
+                    <span className="eye_icon" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <FiEyeOff /> : <FiEye />}
+                    </span>
+                </div>
             </div>
 
             <div>
                 <label>New Password</label>
-                <input
-                    type={showPassword ? "text" : "password"}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)} />
-                {
-                    showPassword ? <FaRegEyeSlash
-                        className="eye_icon"
-                        onClick={() =>
-                            setShowPassword(!showPassword)} /> : <FaEye className="eye_icon"
-                                onClick={() =>
-                                    setShowPassword(!showPassword)} />
-                }
+                <div className="password-input-wrapper">
+                    <input
+                        type={showPassword ? "text" : "password"}
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)} />
+                    <span className="eye_icon" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <FiEyeOff /> : <FiEye />}
+                    </span>
+                </div>
             </div>
 
             <div>
                 <label>Confirm Password</label>
-                <input
-                    type={showPassword ? "text" : "password"}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)} />
-                {
-                    showPassword ? <FaRegEyeSlash
-                        className="eye_icon"
-                        onClick={() =>
-                            setShowPassword(!showPassword)} /> : <FaEye className="eye_icon"
-                                onClick={() =>
-                                    setShowPassword(!showPassword)} />
-                }
+                <div className="password-input-wrapper">
+                    <input
+                        type={showPassword ? "text" : "password"}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)} />
+                    <span className="eye_icon" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <FiEyeOff /> : <FiEye />}
+                    </span>
+                </div>
             </div>
 
             <div className="save_change_btn_wrapper">

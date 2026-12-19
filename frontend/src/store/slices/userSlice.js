@@ -94,7 +94,7 @@
 // export const register = (data) => async (dispatch) => {
 //     dispatch(userSlice.actions.registerRequest());
 //     try {
-//         const response = await axios.post("http://localhost:4000/api/v1/user/register",
+//         const response = await axios.post("http://localhost:8000/api/v1/user/register",
 //             data,
 //             {
 //                 withCredentials: true,
@@ -112,7 +112,7 @@
 //     dispatch(userSlice.actions.loginRequest());
 //     try {
 //         const response = await axios.post(
-//             "http://localhost:4000/api/v1/user/login",
+//             "http://localhost:8000/api/v1/user/login",
 //             data,
 //             {
 //                 withCredentials: true,
@@ -133,7 +133,7 @@
 //     dispatch(userSlice.actions.fetchUserRequest());
 
 //     try {
-//         const response = await axios.get("http://localhost:4000/api/v1/user/getuser", {
+//         const response = await axios.get("http://localhost:8000/api/v1/user/getuser", {
 //             withCredentials: true
 //         })
 //         dispatch(userSlice.actions.fetchUserSuccess(response.data.user))
@@ -148,7 +148,7 @@
 // export const logout = () => async (dispatch) => {
 //     try {
 //         const response = await axios.get(
-//             "http://localhost:4000/api/v1/user/logout",
+//             "http://localhost:8000/api/v1/user/logout",
 //             {
 //                 withCredentials: true,
 //             }
@@ -260,7 +260,7 @@ export const register = (data) => async (dispatch) => {
     dispatch(userSlice.actions.registerRequest());
     try {
         const response = await axios.post(
-            "http://localhost:4000/api/v1/user/register",
+            "http://localhost:8000/api/v1/user/register",
             data,
             {
                 withCredentials: true,
@@ -270,7 +270,7 @@ export const register = (data) => async (dispatch) => {
         dispatch(userSlice.actions.registerSuccess(response.data));
         dispatch(userSlice.actions.clearAllErrors());
     } catch (error) {
-        dispatch(userSlice.actions.registerFailed(error.response.data.message));
+        dispatch(userSlice.actions.registerFailed(error.response?.data?.message || "Registration failed"));
     }
 };
 
@@ -278,7 +278,7 @@ export const login = (data) => async (dispatch) => {
     dispatch(userSlice.actions.loginRequest());
     try {
         const response = await axios.post(
-            "http://localhost:4000/api/v1/user/login",
+            "http://localhost:8000/api/v1/user/login",
             data,
             {
                 withCredentials: true,
@@ -288,7 +288,7 @@ export const login = (data) => async (dispatch) => {
         dispatch(userSlice.actions.loginSuccess(response.data));
         dispatch(userSlice.actions.clearAllErrors());
     } catch (error) {
-        dispatch(userSlice.actions.loginFailed(error.response.data.message));
+        dispatch(userSlice.actions.loginFailed(error.response?.data?.message || "Login failed"));
     }
 };
 
@@ -296,7 +296,7 @@ export const getUser = () => async (dispatch) => {
     dispatch(userSlice.actions.fetchUserRequest());
     try {
         const response = await axios.get(
-            "http://localhost:4000/api/v1/user/getuser",
+            "http://localhost:8000/api/v1/user/getuser",
             {
                 withCredentials: true,
             }
@@ -304,14 +304,14 @@ export const getUser = () => async (dispatch) => {
         dispatch(userSlice.actions.fetchUserSuccess(response.data.user));
         dispatch(userSlice.actions.clearAllErrors());
     } catch (error) {
-        dispatch(userSlice.actions.fetchUserFailed(error.response.data.message));
+        dispatch(userSlice.actions.fetchUserFailed(error.response?.data?.message || ""));
     }
 };
 
 export const logout = () => async (dispatch) => {
     try {
         const response = await axios.get(
-            "http://localhost:4000/api/v1/user/logout",
+            "http://localhost:8000/api/v1/user/logout",
             {
                 withCredentials: true,
             }
@@ -319,7 +319,7 @@ export const logout = () => async (dispatch) => {
         dispatch(userSlice.actions.logoutSuccess());
         dispatch(userSlice.actions.clearAllErrors());
     } catch (error) {
-        dispatch(userSlice.actions.logoutFailed(error.response.data.message));
+        dispatch(userSlice.actions.logoutFailed(error.response?.data?.message || "Logout failed"));
     }
 };
 
