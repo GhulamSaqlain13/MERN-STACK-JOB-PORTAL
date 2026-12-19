@@ -94,7 +94,7 @@
 // export const register = (data) => async (dispatch) => {
 //     dispatch(userSlice.actions.registerRequest());
 //     try {
-//         const response = await axios.post("http://localhost:8000/api/v1/user/register",
+//         const response = await axios.post("${import.meta.env.VITE_API_URL}/user/register",
 //             data,
 //             {
 //                 withCredentials: true,
@@ -112,7 +112,7 @@
 //     dispatch(userSlice.actions.loginRequest());
 //     try {
 //         const response = await axios.post(
-//             "http://localhost:8000/api/v1/user/login",
+//             "${import.meta.env.VITE_API_URL}/user/login",
 //             data,
 //             {
 //                 withCredentials: true,
@@ -133,7 +133,7 @@
 //     dispatch(userSlice.actions.fetchUserRequest());
 
 //     try {
-//         const response = await axios.get("http://localhost:8000/api/v1/user/getuser", {
+//         const response = await axios.get("${import.meta.env.VITE_API_URL}/user/getuser", {
 //             withCredentials: true
 //         })
 //         dispatch(userSlice.actions.fetchUserSuccess(response.data.user))
@@ -148,7 +148,7 @@
 // export const logout = () => async (dispatch) => {
 //     try {
 //         const response = await axios.get(
-//             "http://localhost:8000/api/v1/user/logout",
+//             "${import.meta.env.VITE_API_URL}/user/logout",
 //             {
 //                 withCredentials: true,
 //             }
@@ -260,7 +260,7 @@ export const register = (data) => async (dispatch) => {
     dispatch(userSlice.actions.registerRequest());
     try {
         const response = await axios.post(
-            "http://localhost:8000/api/v1/user/register",
+            "${import.meta.env.VITE_API_URL}/user/register",
             data,
             {
                 withCredentials: true,
@@ -278,7 +278,7 @@ export const login = (data) => async (dispatch) => {
     dispatch(userSlice.actions.loginRequest());
     try {
         const response = await axios.post(
-            "http://localhost:8000/api/v1/user/login",
+            "${import.meta.env.VITE_API_URL}/user/login",
             data,
             {
                 withCredentials: true,
@@ -296,7 +296,7 @@ export const getUser = () => async (dispatch) => {
     dispatch(userSlice.actions.fetchUserRequest());
     try {
         const response = await axios.get(
-            "http://localhost:8000/api/v1/user/getuser",
+            "${import.meta.env.VITE_API_URL}/user/getuser",
             {
                 withCredentials: true,
             }
@@ -311,7 +311,7 @@ export const getUser = () => async (dispatch) => {
 export const logout = () => async (dispatch) => {
     try {
         const response = await axios.get(
-            "http://localhost:8000/api/v1/user/logout",
+            "${import.meta.env.VITE_API_URL}/user/logout",
             {
                 withCredentials: true,
             }
