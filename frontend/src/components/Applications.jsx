@@ -7,7 +7,7 @@ import {
     fetchEmployerApplications,
     resetApplicationSlice,
 } from "../store/slices/applicationSlice";
-import Spinner from "./Spinner";
+import { ApplicationCardSkeletonList } from "./skeletons/ApplicationCardSkeleton";
 import { Link } from "react-router-dom";
 
 const Applications = () => {
@@ -37,7 +37,7 @@ const Applications = () => {
     return (
         <>
             {loading ? (
-                <Spinner />
+                <ApplicationCardSkeletonList count={3} />
             ) : applications && applications.length <= 0 ? (
                 <h1>You have no applications from job seekers.</h1>
             ) : (

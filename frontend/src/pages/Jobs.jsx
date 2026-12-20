@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useToast } from "../context/ToastContext";
 import { clearAllJobErrors, fetchJobs } from "../store/slices/jobSlice";
-import Spinner from "../components/Spinner";
+import { JobCardSkeletonGrid } from "../components/skeletons/JobCardSkeleton";
 import { FiSearch, FiMapPin, FiBookmark, FiX, FiFilter, FiArrowRight } from "react-icons/fi";
 import { Link, useSearchParams } from "react-router-dom";
 
@@ -126,8 +126,6 @@ const Jobs = () => {
         if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
         return `${Math.floor(diffDays / 30)} months ago`;
     };
-
-    if (loading) return <Spinner />;
 
     return (
         <div className="jobs-page">
@@ -272,6 +270,9 @@ const Jobs = () => {
                         )}
 
                         {/* Jobs Grid */}
+                        {loading ? (
+                            <JobCardSkeletonGrid count={6} />
+                        ) : (
                         <div className="jobs-grid">
                             {sortedJobs.length > 0 ? (
                                 sortedJobs.map((job) => (
@@ -324,6 +325,7 @@ const Jobs = () => {
                                 </div>
                             )}
                         </div>
+                        )}
                     </div>
                 </div>
             </div>

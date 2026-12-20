@@ -20,7 +20,7 @@ import {
     clearAllJobErrors,
     resetJobSlice,
 } from "../store/slices/jobSlice";
-import Spinner from "../components/Spinner";
+import { DashboardPageSkeleton, DashboardTableSkeleton, DashboardAppListSkeleton } from "../components/skeletons/DashboardSkeleton";
 import JobPost from "../components/JobPost";
 import MyJobs from "../components/MyJobs";
 import Applications from "../components/Applications";
@@ -323,7 +323,7 @@ const Dashboard = () => {
         password: "Update Password"
     };
 
-    if (userLoading) return <Spinner />;
+    if (userLoading) return <DashboardPageSkeleton />;
 
     return (
         <div className="dashboard-wrapper">
@@ -576,7 +576,7 @@ const Dashboard = () => {
                                     </div>
 
                                     {appLoading ? (
-                                        <Spinner />
+                                        <DashboardTableSkeleton rows={5} />
                                     ) : applications && applications.length > 0 ? (
                                         <div className="dash-table-wrap">
                                             <table className="dash-table">
@@ -672,7 +672,7 @@ const Dashboard = () => {
                             </div>
 
                             {appLoading ? (
-                                <Spinner />
+                                <DashboardAppListSkeleton count={4} />
                             ) : applications && applications.length > 0 ? (
                                 <div className="dash-app-list">
                                     {applications.map((app) => (

@@ -7,7 +7,7 @@ import {
     getMyJobs,
     resetJobSlice,
 } from "../store/slices/jobSlice";
-import Spinner from "../components/Spinner";
+import { MyJobCardSkeletonList } from "../components/skeletons/MyJobCardSkeleton";
 
 const MyJobs = () => {
     const { loading, error, myJobs, message } = useSelector(
@@ -35,7 +35,7 @@ const MyJobs = () => {
     return (
         <>
             {loading ? (
-                <Spinner />
+                <MyJobCardSkeletonList count={3} />
             ) : myJobs && myJobs.length <= 0 ? (
                 <h1 style={{ fontSize: "1.4rem", fontWeight: "600" }}>
                     You have not posted any job!
